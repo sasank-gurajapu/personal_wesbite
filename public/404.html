@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sasank Gurajapu</title>
+    <script>
+      // GitHub Pages serves this on any unknown path (e.g. a deep-link refresh).
+      // Redirect to index.html, encoding the original path/query/hash so the
+      // inline script in index.html can restore it via history.replaceState.
+      var path = location.pathname + location.search + location.hash
+      sessionStorage.redirect = path
+      location.replace('/')
+    </script>
+  </head>
+  <body></body>
+</html>
