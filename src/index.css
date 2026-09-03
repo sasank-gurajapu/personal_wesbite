@@ -1026,3 +1026,120 @@ a:hover {
 .dot {
   color: var(--text-faint);
 }
+
+.footer-cookie-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--text-faint);
+  font-family: inherit;
+  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+}
+
+.footer-cookie-btn:hover {
+  color: var(--accent-blue-hover);
+  border-bottom-color: var(--accent-blue-hover);
+}
+
+.cookie-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  max-width: 380px;
+  width: calc(100% - 48px);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: cookie-fade-up 0.2s ease-out;
+}
+
+@keyframes cookie-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cookie-banner-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cookie-banner-btn-accept {
+  background-color: var(--accent-fill);
+  color: #141414;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-family: inherit;
+}
+
+.cookie-banner-btn-accept:hover {
+  background-color: var(--accent-fill-hover);
+}
+
+.cookie-banner-btn-decline {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  font-family: inherit;
+}
+
+.cookie-banner-btn-decline:hover {
+  color: var(--text-body);
+  border-color: var(--border-strong);
+  background-color: var(--surface-strong);
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    padding: 14px 16px;
+  }
+
+  .cookie-banner-actions {
+    justify-content: stretch;
+  }
+
+  .cookie-banner-btn-accept,
+  .cookie-banner-btn-decline {
+    flex: 1;
+    text-align: center;
+  }
+}
+

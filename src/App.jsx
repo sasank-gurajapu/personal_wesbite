@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import ImageProtection from './components/ImageProtection.jsx'
+import CookieBanner from './components/CookieBanner.jsx'
 import SubpageLayout from './components/SubpageLayout.jsx'
 import Home from './pages/Home.jsx'
 import ProfessionalLife from './pages/ProfessionalLife.jsx'
@@ -30,6 +31,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <CookieBanner />
     </BrowserRouter>
   )
 }
