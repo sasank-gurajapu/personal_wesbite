@@ -3,16 +3,19 @@ export const SECTIONS = [
     path: '/professional-life',
     label: 'Professional Life',
     subtitle: 'Work experience & project deep dives',
+    icon: 'briefcase',
   },
   {
     path: '/thoughts-and-more',
     label: 'Thoughts & More',
     subtitle: 'Blogs and travel compilations',
+    icon: 'quill',
   },
   {
     path: '/photos',
     label: 'Photos & Creative Work',
     subtitle: 'A showcase of my creative work',
+    icon: 'camera',
   },
 ]
 
