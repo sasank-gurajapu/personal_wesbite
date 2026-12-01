@@ -478,12 +478,42 @@ a:hover {
 }
 
 .experience-section {
-  margin-top: 56px;
+  margin-top: 32px;
 }
 
 .side-projects-section,
 .publications-section {
-  margin-top: 56px;
+  margin-top: 48px;
+}
+
+.experience-section,
+.side-projects-section,
+.publications-section {
+  scroll-margin-top: 24px;
+}
+
+/* In-page section links under the summary — mainly so visitors can tell
+   there are projects below the timeline without scrolling to find out. */
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jump-link {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.jump-link:hover {
+  border-color: var(--border-strong);
+  border-bottom-color: var(--border-strong);
+  color: var(--text-heading);
 }
 
 .project-grid {
@@ -689,21 +719,21 @@ a:hover {
 
 .htimeline-track {
   position: relative;
-  height: 226px;
+  height: 168px;
 }
 
 .htimeline-ruler-line {
   position: absolute;
   left: 0;
   right: 0;
-  top: 118px;
+  top: 86px;
   height: 1px;
   background-color: var(--border);
 }
 
 .htimeline-year {
   position: absolute;
-  top: 132px;
+  top: 100px;
   transform: translateX(-50%);
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -712,7 +742,7 @@ a:hover {
 
 .htimeline-tick {
   position: absolute;
-  top: 108px;
+  top: 76px;
   width: 1px;
   height: 20px;
   background-color: var(--border-strong);
@@ -763,7 +793,7 @@ a:hover {
 }
 
 .htimeline-marker-edu {
-  top: 44px;
+  top: 38px;
 }
 
 .htimeline-marker-edu.htimeline-marker-active {
@@ -772,7 +802,7 @@ a:hover {
 }
 
 .htimeline-marker-work {
-  top: 190px;
+  top: 142px;
 }
 
 .htimeline-marker-work.htimeline-marker-active {
@@ -788,7 +818,7 @@ a:hover {
 
 .htimeline-edu-bar {
   position: absolute;
-  top: 42px;
+  top: 36px;
   height: 4px;
   border-radius: 2px;
   background-color: rgba(31, 58, 138, 0.55);
@@ -797,7 +827,7 @@ a:hover {
 
 .htimeline-edu-endcap {
   position: absolute;
-  top: 34px;
+  top: 28px;
   width: 2px;
   height: 20px;
   background-color: var(--accent-blue);
@@ -805,7 +835,7 @@ a:hover {
 }
 
 .htimeline-detail {
-  margin: 28px auto 0;
+  margin: 20px auto 0;
   max-width: 760px;
   text-align: center;
 }
@@ -844,11 +874,11 @@ a:hover {
    dive link, so switching between entries that do/don't (or Today, or an
    education entry) never changes the panel's total height. */
 .htimeline-deepdive-row {
-  height: 66px;
+  height: 54px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 18px;
+  padding-top: 12px;
 }
 
 .htimeline-deepdive-cta {
