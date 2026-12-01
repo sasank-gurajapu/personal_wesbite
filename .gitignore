@@ -3,3 +3,9 @@ dist
 .DS_Store
 .env
 .env*.local
+
+# Camera originals for the photo gallery (archived outside the repo); only thumb/ and large/ ship
+src/assets/photos/*.jpg
+src/assets/photos/*.jpeg
+src/assets/photos/*.JPG
+src/assets/photos/*.JPEG
