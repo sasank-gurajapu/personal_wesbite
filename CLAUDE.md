@@ -33,7 +33,7 @@ When adding new saffron-colored UI, pick `--accent-text` for anything read as te
 Content areas are driven by static JS data modules or markdown rather than a CMS:
 - `src/professionalData.js` — experience/education timeline + side projects + publications, consumed by `ProfessionalLife.jsx` + `HorizontalTimeline.jsx`.
 - `src/content/deepdives/*.md` — long-form write-ups for individual roles/projects (see "Deep dives" below).
-- `src/assets/photos/` — local images consumed by `PhotoGallery.jsx` (via PhotoSwipe).
+- `src/assets/photos/` — original camera photos (multi-MB, never imported/shipped). `scripts/optimize-photos.sh` (macOS `sips`) generates `thumb/` (~900px, grid tiles), `large/` (2560px, PhotoSwipe lightbox) and `manifest.json` (large dimensions); `PhotoGallery.jsx` only reads those. After adding/removing a photo, re-run the script and commit its outputs — CI can't run `sips`. Tiles render immediately as shimmer placeholders and fade in per photo; don't go back to awaiting all images before rendering.
 
 The favicon (`public/favicon.svg`) is an "S / G" monogram — transparent background, characters filled with the site's white (`#f2f2f2`, matching `.site-title`), thin diagonal divider between the two letters. `public/apple-touch-icon.png` is a separately-rendered PNG of the same mark with a solid `#141414` backing (iOS renders transparent home-screen icons poorly, so it needs an opaque version). If the mark ever changes, regenerate the PNG from the SVG rather than hand-editing it.
 

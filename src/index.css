@@ -899,6 +899,33 @@ a:hover {
   overflow: hidden;
   background-color: var(--surface);
   aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+/* Skeleton shimmer shown in each frame until its photo arrives */
+.photo-grid-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--surface-strong) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: photo-shimmer 1.4s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.photo-grid-item.is-loaded::before {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes photo-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 .photo-grid-item img {
@@ -906,7 +933,20 @@ a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.2s ease;
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.2s ease;
+}
+
+/* Stagger the fade-in slightly so tiles appear in sequence, not all at once */
+.photo-grid-item.is-loaded img {
+  opacity: 1;
+  transition-delay: calc(var(--tile-index, 0) * 60ms), 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-grid-item::before { animation: none; }
+  .photo-grid-item img,
+  .photo-grid-item.is-loaded img { transition: none; }
 }
 
 .photo-grid-item:hover img {
