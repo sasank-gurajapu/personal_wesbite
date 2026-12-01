@@ -1,5 +1,5 @@
 export const SUMMARY =
-  "Product manager working across AI, growth, and platform teams — currently at Moloco, previously at Bicycle AI, CAY, Postman, and Deloitte, and pursuing a dual MBA/MS at Columbia."
+  "Product manager working across AI, growth, and platform teams — most recently at Moloco, previously at Bicycle AI, CAY, Postman, and Deloitte, and pursuing a dual MBA/MS at Columbia."
 
 export const EDUCATION = [
   {
@@ -26,18 +26,20 @@ export const EXPERIENCES = [
   {
     id: 'moloco',
     company: 'Moloco',
-    title: 'Product Manager, Age Appropriate Experiences (Intern)',
-    dateRange: '2026 – Present',
-    year: 2026,
+    title: 'Product Manager, Trust & Safety (Intern)',
+    dateRange: 'May 2026 – Aug 2026',
+    year: 2026 + 4 / 12,
     logo: '/logos/moloco.png',
     description: [
-      'Led policy, UX, and LLM frameworks for age-appropriate ad targeting across AMER/EMEA, building predictive risk models to flag minor-unsafe apps and unlocking $60M in market opportunity.',
+      'Architected a tiered bid-evaluation and policy framework for restricted ad categories (RMG, prediction markets) by partnering with Legal and GTM teams, unlocking a $60M TAM in new supply while ensuring compliance across US/EU regulations.',
+      'Shipped an LLM-based metadata review pipeline collaborating with Data and Engineering teams, incorporating a human-in-the-loop evaluation loop to achieve 99% precision and lift impressions by 120%.',
+      'Launched a self-serve controls MVP for restricted advertisers working alongside Engineering, Data, and UX teams, cutting onboarding time by 85%.',
     ],
   },
   {
     id: 'bicycle-ai',
     company: 'Bicycle AI',
-    title: 'Senior Program Manager, Customer Growth',
+    title: 'Senior Product Manager, Customer Growth',
     dateRange: '2024 – 2025',
     year: 2024,
     logo: '/logos/bicycle-ai.png',
@@ -86,6 +88,21 @@ export const EXPERIENCES = [
     description: [
       'Scoped a $3M AWS migration (1,000+ servers) for a US FinTech client and led 50+ enterprise app migrations for a US bank, earning 6 awards.',
     ],
+  },
+]
+
+// Placeholders — real titles/blurbs and an href or deepDive to be filled in.
+// A card with neither renders without a "Read more" link.
+export const RECENT_PROJECTS = [
+  {
+    id: 'recent-1',
+    title: 'Coming soon',
+    blurb: 'Details on this project are on the way.',
+  },
+  {
+    id: 'recent-2',
+    title: 'Coming soon',
+    blurb: 'Details on this project are on the way.',
   },
 ]
 

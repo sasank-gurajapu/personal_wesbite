@@ -54,11 +54,18 @@ export default function HorizontalTimeline({ education, experiences }) {
   // handler doesn't fight it and snap back to the previous position mid-animation.
   const suppressScroll = useRef(false)
 
-  const nearestItem = (scrollLeft) => {
+  // Every place the view can rest: each entry, plus "Today" itself (id null),
+  // so arrows / drag-snap / clicking the Today label can all return to it.
+  const stops = useMemo(
+    () => [...items, { id: null, posYear: todayFraction }].sort((a, b) => a.posYear - b.posYear),
+    [items, todayFraction],
+  )
+
+  const nearestStop = (scrollLeft) => {
     const playheadX = scrollLeft + playheadOffset
-    let closest = items[0]
+    let closest = stops[0]
     let minDist = Infinity
-    items.forEach((item) => {
+    stops.forEach((item) => {
       const dist = Math.abs(markerX(item) - playheadX)
       if (dist < minDist) {
         minDist = dist
@@ -86,20 +93,20 @@ export default function HorizontalTimeline({ education, experiences }) {
     )
   }
 
-  const goTo = (item) => scrollToYear(item.posYear, item.id)
+  // Works for both entries and the Today stop (id null → active is null).
+  const goTo = (stop) => scrollToYear(stop.posYear, stop.id)
   const goToToday = (instant) => scrollToYear(todayFraction, null, { instant })
 
   const handleScroll = () => {
     if (suppressScroll.current) return
     const vp = viewportRef.current
     if (!vp) return
-    setActiveId(nearestItem(vp.scrollLeft).id)
+    setActiveId(nearestStop(vp.scrollLeft).id)
 
     clearTimeout(snapTimer.current)
     if (!dragState.current.dragging) {
       snapTimer.current = setTimeout(() => {
-        const closest = nearestItem(vp.scrollLeft)
-        goTo(closest)
+        goTo(nearestStop(vp.scrollLeft))
       }, 120)
     }
   }
@@ -180,7 +187,7 @@ export default function HorizontalTimeline({ education, experiences }) {
     const wasDragging = dragState.current.dragging
     dragState.current = {}
     if (wasDragging) {
-      goTo(nearestItem(viewportRef.current.scrollLeft))
+      goTo(nearestStop(viewportRef.current.scrollLeft))
     }
   }
 
@@ -216,24 +223,23 @@ export default function HorizontalTimeline({ education, experiences }) {
   }, [])
 
   const active = activeId == null ? null : items.find((item) => item.id === activeId)
-  const activeIndex = active ? items.findIndex((item) => item.id === active.id) : -1
+  // At the Today stop, the panel shows whatever education is in progress today
+  // (e.g. the Columbia MBA/MS) rather than an empty "Today" card.
+  const currentEducation = items.find(
+    (item) => item.kind === 'education' && item.posYear <= todayFraction && todayFraction <= item.endYear,
+  )
+  const shown = active ?? currentEducation
+
+  // A stale activeId (shouldn't happen) falls back to the Today stop.
+  const stopIndex = Math.max(0, stops.findIndex((s) => s.id === (active ? active.id : null)))
 
   const step = (delta) => {
-    if (!active) {
-      const upcoming = items.filter((item) => item.posYear >= todayFraction)
-      const past = items.filter((item) => item.posYear < todayFraction)
-      const next = delta > 0 ? upcoming[0] : past[past.length - 1]
-      if (next) goTo(next)
-      return
-    }
-    const next = items[Math.min(items.length - 1, Math.max(0, activeIndex + delta))]
-    goTo(next)
+    const next = stops[stopIndex + delta]
+    if (next) goTo(next)
   }
 
-  const canStepBack = active ? activeIndex > 0 : items.some((item) => item.posYear < todayFraction)
-  const canStepForward = active
-    ? activeIndex < items.length - 1
-    : items.some((item) => item.posYear >= todayFraction)
+  const canStepBack = stopIndex > 0
+  const canStepForward = stopIndex < stops.length - 1
 
   const years = []
   for (let y = startYear; y <= endYear; y++) years.push(y)
@@ -293,9 +299,14 @@ export default function HorizontalTimeline({ education, experiences }) {
             )}
 
             <div className="htimeline-today-line" style={{ left: xForYear(todayFraction) }} />
-            <div className="htimeline-today-label" style={{ left: xForYear(todayFraction) }}>
+            <button
+              type="button"
+              className="htimeline-today-label"
+              style={{ left: xForYear(todayFraction) }}
+              onClick={() => goToToday()}
+            >
               Today
-            </div>
+            </button>
 
             {items
               .filter((item) => item.kind === 'education')
@@ -343,25 +354,25 @@ export default function HorizontalTimeline({ education, experiences }) {
       </div>
 
       <div className="htimeline-detail">
-        {active ? (
+        {shown ? (
           <>
-            <h3 className="htimeline-detail-title">{active.kind === 'education' ? active.degree : active.title}</h3>
+            <h3 className="htimeline-detail-title">{shown.kind === 'education' ? shown.degree : shown.title}</h3>
             <p className="htimeline-detail-meta">
-              {active.kind === 'education' ? active.school : active.company} ·{' '}
-              {active.kind === 'education' ? active.dates : active.dateRange}
+              {shown.kind === 'education' ? shown.school : shown.company} ·{' '}
+              {shown.kind === 'education' ? shown.dates : shown.dateRange}
             </p>
             <div className="htimeline-detail-body">
-              {active.description && (
+              {shown.description && (
                 <ul className="exp-card-bullets">
-                  {active.description.map((bullet, i) => (
+                  {shown.description.map((bullet, i) => (
                     <li key={i}>{bullet}</li>
                   ))}
                 </ul>
               )}
             </div>
             <div className="htimeline-deepdive-row">
-              {active.deepDive && (
-                <Link to={`/professional-life/deepdive/${active.deepDive}`} className="htimeline-deepdive-cta">
+              {shown.deepDive && (
+                <Link to={`/professional-life/deepdive/${shown.deepDive}`} className="htimeline-deepdive-cta">
                   Deep dive →
                 </Link>
               )}

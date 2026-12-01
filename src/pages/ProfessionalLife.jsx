@@ -1,4 +1,4 @@
-import { SUMMARY, EDUCATION, EXPERIENCES, SIDE_PROJECTS, PUBLICATIONS } from '../professionalData.js'
+import { SUMMARY, EDUCATION, EXPERIENCES, RECENT_PROJECTS, SIDE_PROJECTS, PUBLICATIONS } from '../professionalData.js'
 import HorizontalTimeline from '../components/HorizontalTimeline.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 
@@ -16,6 +16,15 @@ export default function ProfessionalLife() {
       <section className="experience-section">
         <h2 className="section-heading">Experience & Education</h2>
         <HorizontalTimeline education={EDUCATION} experiences={EXPERIENCES} />
+      </section>
+
+      <section className="side-projects-section">
+        <h2 className="section-heading">Recent Projects</h2>
+        <div className="project-grid">
+          {RECENT_PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </section>
 
       <section className="side-projects-section">
