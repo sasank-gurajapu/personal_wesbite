@@ -7,7 +7,7 @@ export default function ProfessionalLife() {
     <div className="content">
       <div className="page-title-row">
         <h1 className="page-title">Professional Life</h1>
-        <a className="resume-cta" href="/resume.pdf" download>
+        <a className="resume-cta" href="/resume.pdf" download="Sasank_Gurajapu_Resume.pdf">
           Download Resume
         </a>
       </div>
