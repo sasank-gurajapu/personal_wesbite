@@ -17,7 +17,7 @@ const photos = manifest
   }))
   .filter((p) => p.thumb && p.large)
 
-function GalleryTile({ thumb, large, width, height, index }) {
+function GalleryTile({ thumb, large, width, height, index, hidden }) {
   const [loaded, setLoaded] = useState(false)
 
   return (
@@ -30,11 +30,14 @@ function GalleryTile({ thumb, large, width, height, index }) {
       rel="noreferrer"
       className={`photo-grid-item${loaded ? ' is-loaded' : ''}`}
       style={{ '--tile-index': index }}
+      hidden={hidden}
     >
       <img
         src={thumb}
         alt=""
         decoding="async"
+        // Lazy so the collapsed (display: none) tiles don't download until expanded.
+        loading="lazy"
         // Cached images can finish before React attaches onLoad.
         ref={(img) => {
           if (img?.complete && img.naturalWidth) setLoaded(true)
@@ -45,8 +48,38 @@ function GalleryTile({ thumb, large, width, height, index }) {
   )
 }
 
-export default function PhotoGallery() {
+// Column count of the auto-fill grid, read from the computed track list so the
+// collapsed view always shows exactly one full row at any width.
+function useGridColumns(ref) {
+  const [cols, setCols] = useState(4)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => {
+      const tracks = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean)
+      setCols(Math.max(1, tracks.length))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+
+  return cols
+}
+
+export default function PhotoGallery({ onSkip }) {
   const galleryRef = useRef(null)
+  const [expanded, setExpanded] = useState(false)
+  const cols = useGridColumns(galleryRef)
+  const collapsible = photos.length > cols
+
+  const toggle = () => {
+    // Collapsing from far down the grid would strand the reader below it.
+    if (expanded) galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setExpanded((v) => !v)
+  }
 
   useEffect(() => {
     const lightbox = new PhotoSwipeLightbox({
@@ -68,10 +101,30 @@ export default function PhotoGallery() {
   }
 
   return (
-    <div className="photo-grid" ref={galleryRef}>
-      {photos.map((photo, i) => (
-        <GalleryTile key={photo.large} index={i} {...photo} />
-      ))}
-    </div>
+    <>
+      <div className="photo-grid" ref={galleryRef}>
+        {photos.map((photo, i) => (
+          <GalleryTile
+            key={photo.large}
+            // Tiles revealed on expand restart the fade-in stagger from 0.
+            index={i < cols ? i : i - cols}
+            hidden={!expanded && i >= cols}
+            {...photo}
+          />
+        ))}
+      </div>
+      {collapsible && (
+        <div className="photo-grid-actions">
+          <button type="button" className="pill-cta" onClick={toggle} aria-expanded={expanded}>
+            {expanded ? 'Show fewer' : `Show all ${photos.length} photos`}
+          </button>
+          {onSkip && !expanded && (
+            <button type="button" className="pill-cta pill-cta-quiet" onClick={onSkip}>
+              Skip to videos ↓
+            </button>
+          )}
+        </div>
+      )}
+    </>
   )
 }
