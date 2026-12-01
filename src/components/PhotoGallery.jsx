@@ -116,11 +116,11 @@ export default function PhotoGallery({ onSkip }) {
       {collapsible && (
         <div className="photo-grid-actions">
           <button type="button" className="pill-cta" onClick={toggle} aria-expanded={expanded}>
-            {expanded ? 'Show fewer' : `Show all ${photos.length} photos`}
+            {expanded ? 'Show fewer' : 'Show all photos'}
           </button>
           {onSkip && !expanded && (
             <button type="button" className="pill-cta pill-cta-quiet" onClick={onSkip}>
-              Skip to videos ↓
+              Explore my video work ↓
             </button>
           )}
         </div>
