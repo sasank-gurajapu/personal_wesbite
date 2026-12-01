@@ -91,18 +91,20 @@ export const EXPERIENCES = [
   },
 ]
 
-// Placeholders — real titles/blurbs and an href or deepDive to be filled in.
-// A card with neither renders without a "Read more" link.
+// Same shape as SIDE_PROJECTS. A card with neither href nor deepDive renders
+// without a "Read more" link.
 export const RECENT_PROJECTS = [
   {
-    id: 'recent-1',
-    title: 'Coming soon',
-    blurb: 'Details on this project are on the way.',
+    id: 'cloudflare-open-registry',
+    title: 'Cloudflare Open Registry: Product Proposal',
+    blurb: 'A neutral registry that helps independent stores get found by AI shopping agents.',
+    deepDive: 'cloudflare-open-registry',
   },
   {
-    id: 'recent-2',
-    title: 'Coming soon',
-    blurb: 'Details on this project are on the way.',
+    id: 'robust-llm-moderation',
+    title: 'Robust LLM Moderation: Safety Guardrails on Aegis 2.0',
+    blurb: 'Testing how well prompt moderation catches unsafe requests without blocking safe ones.',
+    deepDive: 'robust-llm-moderation',
   },
 ]
 
